@@ -14,6 +14,8 @@ function App() {
 
   const [filter, setFilter] = useState<Filter>("all");
 
+  const activeCount = todos.filter(todo => !todo.completed).length
+
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos])
@@ -41,6 +43,15 @@ function App() {
   return (
     <div className="max-w-md mx-auto mt-10 p-4 bg-white rounded-xl shadow">
       <h1 className="text-2xl font-bold mb-4 text-center">To-Do List</h1>
+      <p className="mb-2 text-gray-600 text-center">
+        {
+          todos.length === 0
+            ? "Задач нет:("
+            : activeCount === 0
+              ? "Все задачи выполнены :)"
+              : `Осталось ${activeCount} ${activeCount === 1 ? "задача" : "задачи"}`
+        }
+      </p>
       <TodoFilter currentFilter={filter} setFilter={setFilter} />
       <TodoForm onAdd={addTodo} />
       <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
