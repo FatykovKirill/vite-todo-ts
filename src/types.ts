@@ -1,3 +1,4 @@
+export type Filter = "all" | "active" | "completed"
 export interface Todo {
 	id: string
 	text: string
@@ -16,4 +17,9 @@ export interface TodoListProps {
 	todos: Todo[]
 	onToggle: (id: string) => void
 	onDelete: (id: string) => void
+}
+
+export interface FilterProps {
+	currentFilter: Filter
+	setFilter: (filter: Filter) => void
 }

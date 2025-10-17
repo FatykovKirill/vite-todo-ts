@@ -1,15 +1,18 @@
 import { useState, useEffect } from "react";
 
-import type { Todo } from "./types";
+import type { Todo, Filter } from "./types";
 
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
+import TodoFilter from "./components/TodoFilter";
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>(() => {
     const saved = localStorage.getItem("todos");
     return saved ? JSON.parse(saved) : [];
   });
+
+  const [filter, setFilter] = useState<Filter>("all");
 
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
@@ -29,11 +32,18 @@ function App() {
     setTodos(todos.filter(todo => todo.id !== id));
   }
 
+  const filteredTodos = todos.filter(todo => {
+    if (filter === "active") return !todo.completed
+    if (filter === "completed") return todo.completed
+    return true;
+  })
+
   return (
     <div className="max-w-md mx-auto mt-10 p-4 bg-white rounded-xl shadow">
       <h1 className="text-2xl font-bold mb-4 text-center">To-Do List</h1>
+      <TodoFilter currentFilter={filter} setFilter={setFilter} />
       <TodoForm onAdd={addTodo} />
-      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
     </div>
   )
 }
