@@ -9,9 +9,9 @@ function App() {
 
   const addTodo = (text: string) => {
     const newTodo = { id: crypto.randomUUID(), text, completed: false };
-    console.log(newTodo);
+
     setTodos([...todos, newTodo]);
-    console.log(todos);
+
   }
   return (
     <>
