@@ -1,22 +1,33 @@
-import { useState } from "react"
+import { useState } from "react";
 
-import type { Todo } from "./types"
+import type { Todo } from "./types";
 
-import TodoForm from "./components/TodoForm"
+import TodoForm from "./components/TodoForm";
+import TodoList from "./components/TodoList";
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
 
   const addTodo = (text: string) => {
-    const newTodo = { id: crypto.randomUUID(), text, completed: false };
-    setTodos([...todos, newTodo]);
+    setTodos([...todos, { id: crypto.randomUUID(), text, completed: false }])
   }
-  return (
-    <>
-      <h1>To-Do List</h1>
-      <TodoForm onAdd={addTodo} />
 
-    </>
+  const toggleTodo = (id: string) => {
+    setTodos(todos.map(todo =>
+      todo.id === id ? { ...todo, completed: !todo.completed } : todo
+    ))
+  }
+
+  const deleteTodo = (id: string) => {
+    setTodos(todos.filter(todo => todo.id !== id))
+  }
+
+  return (
+    <div className="max-w-md mx-auto mt-10 p-4 bg-white rounded-xl shadow">
+      <h1 className="text-2xl font-bold mb-4 text-center">To-Do List</h1>
+      <TodoForm onAdd={addTodo} />
+      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+    </div>
   )
 }
 
