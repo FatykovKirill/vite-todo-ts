@@ -14,9 +14,14 @@ export default function TodoForm({ onAdd }: TodoFormProps) {
 	}
 
 	return (
-		<form onSubmit={handleSubmit}>
-			<input value={text} onChange={e => setText(e.target.value)} />
-			<button type="submit">Добавить</button>
-		</form>
+		<form onSubmit={handleSubmit} className="flex gap-2 mb-4 cursor-pointer">
+			<input
+				className="flex-1 border p-2 rounded"
+				placeholder="Введите задачу..."
+				value={text}
+				onChange={e => setText(e.target.value)} />
+
+			<button type="submit" className="cursor-pointer bg-blue-500 text-white px-4 rounded hover:bg-blue-600">Добавить</button>
+		</form >
 	)
 }
